@@ -34,20 +34,20 @@ const homeGallery = [
   {
     src: '/guide/assets/overview-trend.png',
     title: '七天趋势',
-    alt: '平台七天运行趋势图，演示数据中成功 15、运行中 6、失败 2',
-    description: '七天趋势显示成功 15、运行中 6、失败 2，按天对比可快速看出运行波动。',
+    alt: '近七天任务成功、运行中和失败次数的变化曲线',
+    description: '对比近七天的运行记录，看看失败集中在哪几天，成功次数何时回升。',
   },
   {
     src: '/guide/assets/overview-status.png',
     title: '任务状态',
     alt: '平台任务状态分布图，演示数据中成功 15、运行中 6、失败 2',
-    description: '任务状态分布为成功 15、运行中 6、失败 2，可一眼看清各状态任务数量。',
+    description: '23 个已发布任务中，最近一次运行成功的有 15 个，6 个仍在运行，2 个失败。',
   },
   {
     src: '/guide/assets/overview-resources.png',
     title: '资源与任务',
     alt: '平台资源与任务面板，任务清单中订单支付对账失败、库存快照全量同步成功',
-    description: '任务清单中，订单支付对账为失败、库存快照全量同步为成功，便于对照状态逐项核查。',
+    description: '库存快照已完成，订单支付对账失败。点「详情」查看这次运行的记录。',
   },
   {
     src: '/guide/assets/overview-jobs.png',
