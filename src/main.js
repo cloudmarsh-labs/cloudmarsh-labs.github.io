@@ -24,6 +24,45 @@ const notice = (body) => `<aside class="notice">${icon('info', 17)}<p>${body}</p
 const section = (id, title, body) => `<section class="doc-section" id="${id}" tabindex="-1"><h2>${title}</h2>${body}</section>`;
 const code = (value, label = 'Shell') => `<div class="code-block"><div class="code-head"><span>${label}</span>${copyButton(value)}</div><pre><code>${escape(value)}</code></pre></div>`;
 const table = (head, rows, className = '') => `<div class="table-wrap"><table class="doc-table cols-${head.length} ${className}"><thead><tr>${head.map((cell) => `<th>${cell}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell, index) => `<td data-label="${escape(String(head[index] || '').replace(/<[^>]+>/g, ''))}"><span class="cell-value">${cell}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const homeGallery = [
+  {
+    src: '/guide/assets/overview-flow.png',
+    title: '数据流转',
+    alt: '平台首页数据流转图，订单库与 Kafka 事件经 Flink 写入 Iceberg，分层加工后供 Trino 查询或同步到 ClickHouse',
+    description: '订单库和 Kafka 事件经 Flink 写入 Iceberg，分层加工后可供 Trino 查询或同步到 ClickHouse。',
+  },
+  {
+    src: '/guide/assets/overview-trend.png',
+    title: '七天趋势',
+    alt: '平台七天运行趋势图，演示数据中成功 15、运行中 6、失败 2',
+    description: '七天趋势显示成功 15、运行中 6、失败 2，按天对比可快速看出运行波动。',
+  },
+  {
+    src: '/guide/assets/overview-status.png',
+    title: '任务状态',
+    alt: '平台任务状态分布图，演示数据中成功 15、运行中 6、失败 2',
+    description: '任务状态分布为成功 15、运行中 6、失败 2，可一眼看清各状态任务数量。',
+  },
+  {
+    src: '/guide/assets/overview-resources.png',
+    title: '资源与任务',
+    alt: '平台资源与任务面板，任务清单中订单支付对账失败、库存快照全量同步成功',
+    description: '任务清单中，订单支付对账为失败、库存快照全量同步为成功，便于对照状态逐项核查。',
+  },
+  {
+    src: '/guide/assets/overview-jobs.png',
+    title: '任务管理',
+    alt: '平台任务管理列表，支持按同步模式和最近运行状态筛选任务，可打开详情或日志排查失败原因',
+    description: '按同步模式和最近运行状态筛选 25 个任务，打开详情或日志排查失败原因。',
+  },
+  {
+    src: '/guide/assets/overview-assets.png',
+    title: '湖仓资产',
+    alt: '平台湖仓资产列表，13 张表中有 2 张异常，可沿表名查看来源、最近写入时间和分区',
+    description: '13 张表中有 2 张异常。顺着表名查看来源、最近写入时间和分区。',
+  },
+];
+const demoBadge = '<span class="demo-badge">演示数据</span>';
 
 const guide = guidePages();
 const navGroups = [
@@ -392,6 +431,123 @@ function docsPage(route) {
     </div>`;
 }
 
+function homeGallerySection() {
+  const first = homeGallery[0];
+  return `
+    <section class="home-gallery" data-active="0" aria-label="平台真实界面截图">
+      <div class="gallery-tabs" role="tablist" aria-label="选择截图">
+        ${homeGallery.map((shot, index) => `<button class="gallery-tab" type="button" role="tab" id="home-gallery-tab-${index}" aria-controls="home-gallery-panel" aria-selected="${index === 0}" tabindex="${index === 0 ? '0' : '-1'}" data-gallery-tab="${index}">${escape(shot.title)}</button>`).join('')}
+      </div>
+      <figure class="gallery-figure" id="home-gallery-panel" role="tabpanel" aria-labelledby="home-gallery-tab-0">
+        <div class="gallery-frame">
+          <a class="gallery-zoom" href="${escape(first.src)}" data-gallery-zoom aria-label="查看大图：${escape(first.title)}">
+            <img data-gallery-image src="${escape(first.src)}" alt="${escape(first.alt)}" decoding="async" fetchpriority="high" />
+          </a>
+        </div>
+        <figcaption class="gallery-caption">
+          <div class="gallery-caption-head">
+            <strong data-gallery-title>${escape(first.title)}</strong>
+            ${demoBadge}
+            <span class="gallery-hint">点击图片查看大图</span>
+          </div>
+          <p data-gallery-desc>${escape(first.description)}</p>
+        </figcaption>
+      </figure>
+      <dialog class="gallery-dialog" aria-labelledby="gallery-dialog-title">
+        <div class="gallery-dialog-inner">
+          <div class="gallery-dialog-head">
+            <div class="gallery-dialog-title-row">
+              <strong id="gallery-dialog-title" data-gallery-dialog-title>${escape(first.title)}</strong>
+              ${demoBadge}
+            </div>
+            <button class="gallery-dialog-close" type="button" data-gallery-close aria-label="关闭大图">${icon('close', 18)}</button>
+          </div>
+          <div class="gallery-dialog-frame">
+            <img data-gallery-dialog-image src="${escape(first.src)}" alt="${escape(first.alt)}" decoding="async" />
+          </div>
+          <p class="gallery-dialog-desc" data-gallery-dialog-desc>${escape(first.description)}</p>
+        </div>
+      </dialog>
+    </section>`;
+}
+
+function setGallerySlide(index, { focus = false } = {}) {
+  const gallery = document.querySelector('.home-gallery');
+  if (!gallery || !homeGallery.length) return;
+  const total = homeGallery.length;
+  const next = ((index % total) + total) % total;
+  const shot = homeGallery[next];
+  gallery.dataset.active = String(next);
+  gallery.querySelectorAll('[data-gallery-tab]').forEach((tab, tabIndex) => {
+    const active = tabIndex === next;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    if (active && focus) tab.focus();
+  });
+  const panel = gallery.querySelector('#home-gallery-panel');
+  if (panel) panel.setAttribute('aria-labelledby', `home-gallery-tab-${next}`);
+  const image = gallery.querySelector('[data-gallery-image]');
+  if (image) {
+    image.src = shot.src;
+    image.alt = shot.alt;
+  }
+  const zoom = gallery.querySelector('[data-gallery-zoom]');
+  if (zoom) {
+    zoom.setAttribute('href', shot.src);
+    zoom.setAttribute('aria-label', `查看大图：${shot.title}`);
+  }
+  const title = gallery.querySelector('[data-gallery-title]');
+  if (title) title.textContent = shot.title;
+  const description = gallery.querySelector('[data-gallery-desc]');
+  if (description) description.textContent = shot.description;
+  const dialogTitle = gallery.querySelector('[data-gallery-dialog-title]');
+  if (dialogTitle) dialogTitle.textContent = shot.title;
+  const dialogImage = gallery.querySelector('[data-gallery-dialog-image]');
+  if (dialogImage) {
+    dialogImage.src = shot.src;
+    dialogImage.alt = shot.alt;
+  }
+  const dialogDescription = gallery.querySelector('[data-gallery-dialog-desc]');
+  if (dialogDescription) dialogDescription.textContent = shot.description;
+}
+
+let galleryDialogTrigger = null;
+
+function openGalleryDialog() {
+  const gallery = document.querySelector('.home-gallery');
+  if (!gallery) return;
+  const dialog = gallery.querySelector('.gallery-dialog');
+  if (!dialog) return;
+  const shot = homeGallery[Number(gallery.dataset.active) || 0] || homeGallery[0];
+  const image = dialog.querySelector('[data-gallery-dialog-image]');
+  if (image) {
+    image.src = shot.src;
+    image.alt = shot.alt;
+  }
+  galleryDialogTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  dialog.onclose = () => {
+    document.body.classList.remove('gallery-open');
+    if (galleryDialogTrigger?.isConnected) galleryDialogTrigger.focus({ preventScroll: true });
+    galleryDialogTrigger = null;
+  };
+  if (typeof dialog.showModal === 'function') {
+    if (!dialog.open) dialog.showModal();
+  } else {
+    dialog.setAttribute('open', '');
+  }
+  document.body.classList.add('gallery-open');
+}
+
+function closeGalleryDialog() {
+  const dialog = document.querySelector('.gallery-dialog[open]');
+  if (!dialog) return;
+  if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+  else {
+    dialog.removeAttribute('open');
+    dialog.onclose?.();
+  }
+}
+
 function homePage() {
   const toc = [['下载安装器', 'start'], ['在本地 Kubernetes 安装', 'local'], ['只启动控制面', 'compose'], ['下一步', 'paths']];
   return `
@@ -400,8 +556,9 @@ function homePage() {
       <main class="home-main">
         <header class="home-heading">
           <h1>云泽大数据管理平台（CloudMarsh）文档</h1>
-          <p>云泽大数据管理平台（CloudMarsh）是在 Kubernetes 上部署控制面、接入数据源并发布 Flink 作业的湖仓控制面。</p>
+          <p>云泽大数据管理平台（CloudMarsh）覆盖从接入业务数据、运行 Flink 作业到查询 Iceberg 表的完整链路。</p>
         </header>
+        ${homeGallerySection()}
         <article class="doc-body">
           <section class="doc-section" id="start" tabindex="-1">
             <h2>下载安装器</h2>
@@ -705,6 +862,12 @@ document.addEventListener('click', async (event) => {
   if (target.closest('.sidebar-backdrop') || target.closest('.sidebar-close')) { closeDirectory(); return; }
   const searchItem = target.closest('.search-item');
   if (searchItem) { chooseSearch(Number(searchItem.dataset.index)); return; }
+  const galleryTab = target.closest('[data-gallery-tab]');
+  if (galleryTab) { setGallerySlide(Number(galleryTab.dataset.galleryTab)); return; }
+  const galleryZoom = target.closest('[data-gallery-zoom]');
+  if (galleryZoom) { event.preventDefault(); openGalleryDialog(); return; }
+  if (target.closest('[data-gallery-close]')) { closeGalleryDialog(); return; }
+  if (target.matches('dialog.gallery-dialog')) { closeGalleryDialog(); return; }
   const copy = target.closest('[data-copy]');
   if (copy) { await copyText(copy.getAttribute('data-copy') || '', copy); return; }
   if (target.closest('.side-link')) closeDirectory();
@@ -730,6 +893,20 @@ document.addEventListener('keydown', (event) => {
   }
   const modal = document.querySelector('.search-modal.open');
   if (!modal) {
+    const galleryDialog = document.querySelector('.gallery-dialog[open]');
+    if (galleryDialog && event.key === 'Escape') { event.preventDefault(); closeGalleryDialog(); return; }
+    const galleryTab = event.target instanceof Element ? event.target.closest('[data-gallery-tab]') : null;
+    if (galleryTab && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+      event.preventDefault();
+      const current = Number(galleryTab.dataset.galleryTab) || 0;
+      let next = current;
+      if (event.key === 'ArrowLeft') next = current - 1;
+      else if (event.key === 'ArrowRight') next = current + 1;
+      else if (event.key === 'Home') next = 0;
+      else next = homeGallery.length - 1;
+      setGallerySlide(next, { focus: true });
+      return;
+    }
     if (event.key === 'Escape') closeDirectory();
     return;
   }
