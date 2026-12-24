@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbfbf8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="云泽大数据管理平台（CloudMarsh）文档：安装部署、部署要求、组件版本、数据源、任务与发布、运维与 API 参考。" />
+    <title>云泽大数据管理平台（CloudMarsh）文档</title>
+    <script>
+      try {
+        const saved = localStorage.getItem('cloudmarsh-docs-theme');
+        if (saved === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').content = '#14181d';
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

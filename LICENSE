@@ -1,0 +1,84 @@
+APACHE + NO ANTHROPIC
+
+Copyright (c) 2026 CloudMarsh Contributors
+
+The Work covered by this license: original CloudMarsh (CloudMarsh/lakehouse-platform) project source code and documentation in this repository, excluding third-party components identified in NOTICE and THIRD_PARTY_NOTICES.md.
+
+1. GRANT AND CONDITIONS
+
+The Work is the material identified by its rights holder as covered
+by this license. Subject to all conditions below, each holder grants
+everyone except excluded parties worldwide, royalty-free permission
+to use, copy, modify, combine, publish, distribute, sublicense and sell
+the Work. Keep this license and copyright notices with redistributed
+copies and protected portions. Sublicenses must preserve these conditions
+for covered material and cannot grant broader rights.
+
+Mark modified files and preserve applicable attribution notices with
+source and binary distributions. No trademark rights are granted.
+
+Each contributor grants eligible recipients a worldwide, royalty-free
+patent license to make, use, offer, sell and import the Work under claims
+it can license that are necessarily infringed by its contribution alone
+or combined with the Work as submitted. This grant ends for a recipient
+who files a patent suit alleging infringement by that Work or contribution.
+
+2. EXCLUDED PARTIES
+
+Anthropic, PBC, its successors and assigns, and entities controlling,
+controlled by or under common control with them are excluded. Control
+means power to direct management by ownership, contract or otherwise.
+Anyone acting for or at the direction of those entities is excluded
+for that activity, including employees, contractors and intermediaries.
+
+3. RESERVED USES
+
+No rights under this license pass to excluded parties for any purpose,
+including through their crawlers, products, APIs or research systems.
+The licensor expressly reserves text and data mining rights against
+them, including under Article 4(3) of Directive (EU) 2019/790 where
+applicable. This covers crawling, indexing, extraction, retrieval,
+pretraining, post-training, fine-tuning, reinforcement learning,
+preference optimization, distillation, synthetic data generation,
+benchmarking and evaluation, regardless of technique or scale.
+
+4. INDIRECT TRANSFERS
+
+Do not sublicense to an excluded party or knowingly supply it with
+the Work, access to it, or protected portions through others, including
+brokers, mirrors, proxies and collection services. Do not use the Work
+under this grant to perform or commission the activities in section 3
+for an excluded party, including delivery of resulting datasets, model
+updates, weights or evaluation results for that party. Do not knowingly supply results produced using the Work
+under this grant for an excluded party's training or evaluation, even
+if initially produced independently. This condition governs licensed use;
+it does not create ownership of independent results. Changing format,
+splitting records or mixing sources does not remove these conditions.
+General public distribution alone is permitted. A public link used to
+fulfil a targeted delivery remains subject to these conditions.
+
+5. INDEPENDENT TOOLS
+
+Using a tool does not by itself exclude you. Local processing is allowed
+when no covered material reaches an excluded party. Do not submit covered
+material to an excluded party for hosted processing, even through a
+third-party interface or with training disabled. Other processors may
+act for you only under terms preventing onward supply or reuse for
+excluded parties. This applies to prompts, context, logs and feedback
+containing covered material.
+
+6. LIMITS AND REMEDIES
+
+These terms reach only rights the licensor controls. They leave prior
+grants, statutory exceptions, independent work and third-party rights
+intact. Training alone does not bring all outputs or weights under this
+license. A material breach ends your permissions without affecting
+compliant recipients. For an unintended breach, permissions resume on
+cure within 30 days of written notice. Invalid terms are severable.
+
+7. DISCLAIMER
+
+TO THE EXTENT PERMITTED BY LAW, THE WORK IS PROVIDED AS IS WITHOUT ANY
+WARRANTY, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+AND NON-INFRINGEMENT. AUTHORS AND RIGHTS HOLDERS DISCLAIM LIABILITY FOR
+CLAIMS OR DAMAGES ARISING FROM THE WORK OR ITS USE.

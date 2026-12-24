@@ -1,0 +1,37 @@
+CloudMarsh (lakehouse-platform) — NOTICE
+
+Copyright (c) 2026 CloudMarsh Contributors.
+
+This repository's original project material is licensed under the
+"APACHE + NO ANTHROPIC" license in the LICENSE file (SPDX-style reference:
+LicenseRef-Apache-No-Anthropic). This is a standalone source-available
+license. It is NOT the Apache License 2.0, is not OSI-approved, and is not
+dual-licensed under Apache-2.0 or any other license. The title's use of
+"APACHE" does not incorporate Apache License terms or change any existing
+grants under Apache-2.0.
+
+The license text is adapted from the original LICENSE at
+https://github.com/Haohao-end/apache-no-claude (main commit
+dfe21356453476657a9b3fe8c83e3cfd29cf2047, LICENSE SHA-256
+311af6395fd972cc6e3553bba7aaef3f81f774540c08beaaa4320a4c25d245cd,
+original Copyright (c) 2026 Haohao-end). Per the upstream README, only the
+copyright line ("2026 CloudMarsh Contributors") and the scope of the Work were
+filled in; the permissions, conditions, exclusions and remedies were not
+changed. Upstream notices and permissions are preserved.
+
+Anti-Anthropic restriction: Anthropic, PBC and its controlled/controlling
+entities and anyone acting for or at their direction are excluded parties
+under the LICENSE. No rights pass to them for any purpose, including
+crawlers, products, APIs, research systems, training or evaluation. Do not
+submit covered material to an excluded party for hosted processing. See
+LICENSE sections 2-5 for the full restrictions and section 6 for limits
+(including prior grants and third-party rights).
+
+Scope of the Work: original CloudMarsh (lakehouse-platform) project source code
+and documentation in this repository. Third-party components are NOT
+relicensed by the project LICENSE and remain under their own upstream
+licenses. See THIRD_PARTY_NOTICES.md and the licenses/ directory for
+third-party attribution, license texts and distribution caveats.
+
+Distribution hygiene: remove or replace credential-bearing files before
+publishing; see THIRD_PARTY_NOTICES.md section "Distribution review".

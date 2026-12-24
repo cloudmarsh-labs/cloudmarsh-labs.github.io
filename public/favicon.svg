@@ -1,0 +1,43 @@
+<svg width="256" height="256" viewBox="160 150 704 748" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="云泽大数据管理平台 logo">
+  <defs>
+    <linearGradient id="topLeft" x1="320" y1="276" x2="512" y2="276" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0787F4"/>
+      <stop offset="1" stop-color="#0472E9"/>
+    </linearGradient>
+    <linearGradient id="topRight" x1="512" y1="276" x2="704" y2="276" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#075FD8"/>
+      <stop offset="1" stop-color="#0752C7"/>
+    </linearGradient>
+    <linearGradient id="middleLeft" x1="260" y1="414" x2="512" y2="414" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#19B9F1"/>
+      <stop offset="1" stop-color="#0B94EA"/>
+    </linearGradient>
+    <linearGradient id="middleRight" x1="512" y1="414" x2="764" y2="414" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0A8BE6"/>
+      <stop offset="1" stop-color="#0875DA"/>
+    </linearGradient>
+    <linearGradient id="lowerLeft" x1="260" y1="526" x2="512" y2="526" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#67D5F3"/>
+      <stop offset="1" stop-color="#28B8EF"/>
+    </linearGradient>
+    <linearGradient id="lowerRight" x1="512" y1="526" x2="764" y2="526" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22AFE9"/>
+      <stop offset="1" stop-color="#0E9CE5"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="512" y1="586" x2="512" y2="866" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#078AF3"/>
+      <stop offset="1" stop-color="#065DDF"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M320 270L512 180V292L320 378V270Z" fill="url(#topLeft)"/>
+  <path d="M512 180L704 270V378L512 292V180Z" fill="url(#topRight)"/>
+
+  <path d="M260 410L512 300V420L260 526V410Z" fill="url(#middleLeft)"/>
+  <path d="M512 300L764 410V526L512 420V300Z" fill="url(#middleRight)"/>
+
+  <path d="M260 542L512 432V520L372 584C342 597 310 598 260 574V542Z" fill="url(#lowerLeft)"/>
+  <path d="M512 432L764 542V574C714 598 682 597 652 584L512 520V432Z" fill="url(#lowerRight)"/>
+
+  <path d="M190 586C268 588 334 619 396 654C441 680 473 715 512 715C551 715 583 680 628 654C690 619 756 588 834 586C825 748 684 868 512 868C340 868 199 748 190 586Z" fill="url(#lake)"/>
+</svg>
