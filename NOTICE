@@ -1,4 +1,4 @@
-CloudMarsh (lakehouse-platform) — NOTICE
+CloudMarsh — NOTICE
 
 Copyright (c) 2026 CloudMarsh Contributors.
 
@@ -27,7 +27,7 @@ submit covered material to an excluded party for hosted processing. See
 LICENSE sections 2-5 for the full restrictions and section 6 for limits
 (including prior grants and third-party rights).
 
-Scope of the Work: original CloudMarsh (lakehouse-platform) project source code
+Scope of the Work: original CloudMarsh project source code
 and documentation in this repository. Third-party components are NOT
 relicensed by the project LICENSE and remain under their own upstream
 licenses. See THIRD_PARTY_NOTICES.md and the licenses/ directory for

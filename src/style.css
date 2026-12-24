@@ -269,6 +269,15 @@ kbd {
   font-size: .86em;
   overflow-wrap: anywhere;
 }
+.doc-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+}
 .numbered-list li { margin: 8px 0; }
 
 /* Tables: booktabs on desktop, stacked rows on narrow screens */

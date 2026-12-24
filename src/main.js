@@ -1,6 +1,7 @@
 import './style.css';
 import { deploymentPages } from './deployment.js';
 import { engineeringPages } from './engineering.js';
+import { guidePages } from './guide.js';
 
 const I = {
   logo: '<path d="M12 2.8 21 7.5v9L12 21.2 3 16.5v-9L12 2.8Z"/><path d="m7.2 9.8 4.8 2.7 4.8-2.7M12 12.5v5.4"/>',
@@ -24,6 +25,7 @@ const section = (id, title, body) => `<section class="doc-section" id="${id}" ta
 const code = (value, label = 'Shell') => `<div class="code-block"><div class="code-head"><span>${label}</span>${copyButton(value)}</div><pre><code>${escape(value)}</code></pre></div>`;
 const table = (head, rows, className = '') => `<div class="table-wrap"><table class="doc-table cols-${head.length} ${className}"><thead><tr>${head.map((cell) => `<th>${cell}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell, index) => `<td data-label="${escape(String(head[index] || '').replace(/<[^>]+>/g, ''))}"><span class="cell-value">${cell}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
+const guide = guidePages();
 const navGroups = [
   { title: '平台', items: [
     { label: '概览', route: 'overview' },
@@ -38,6 +40,7 @@ const navGroups = [
     { label: '组件与版本', route: 'versions' },
     { label: '部署要求与资源', route: 'requirements' },
   ] },
+  { title: '手册', items: guide.nav },
   { title: '参考', items: [
     { label: 'API参考', route: 'api' },
   ] },
@@ -64,7 +67,7 @@ pages.overview = {
       <ul>
         <li>首次部署从<a href="#/deployment">安装部署</a>开始；资源与集群前提见<a href="#/requirements">部署要求与资源</a>。</li>
         <li>接入数据并创建任务见<a href="#/sources">数据源与目录</a>和<a href="#/jobs">任务与发布</a>。</li>
-        <li>接口调用见<a href="#/api">API参考</a>。随平台 Web 部署时文档位于 <code>/guide/</code>，Swagger 位于 <code>/docs/</code>。</li>
+        <li>接口调用见<a href="#/api">API参考</a>。文档站独立发布于 <code>https://cloudmarsh-labs.github.io/</code>，平台 <code>/guide/</code> 仅跳转，Swagger 位于 <code>/docs/</code>。</li>
       </ul>
     `)}
     ${section('components', '组件关系', `
@@ -80,6 +83,7 @@ pages.overview = {
 
 Object.assign(pages, deploymentPages({ section, table, code }));
 Object.assign(pages, engineeringPages({ section, table }));
+Object.assign(pages, guide.pages);
 
 pages.jobs = {
   title: '任务与发布',
@@ -214,7 +218,7 @@ pages.governance = {
     ${section('faq', '常见问题', `
       <details><summary>为什么 Compose 启动后无法发布任务？</summary><p>作业需要发布到带 Flink Operator 的 Kubernetes 集群。Compose 只启动控制面，可用于验证页面、数据库连接和生成模板。</p></details>
       <details><summary>为什么健康检查成功但其他服务不可用？</summary><p><code>/api/v1/health</code> 只检查控制面能否响应。数据库、对象存储、Kubernetes、Flink 和 Grafana 需分别检查。</p></details>
-      <details><summary>从哪里调用平台 API？</summary><p>文档随平台 Web 部署时，用当前平台地址的 <code>/api/v1</code>；文档入口为 <code>/guide/</code>，Swagger 为 <code>/docs/</code>。独立预览文档时，使用控制面地址，本地默认 <code>http://localhost:8080/api/v1</code>。</p></details>
+      <details><summary>从哪里调用平台 API？</summary><p>文档站独立发布于 <code>https://cloudmarsh-labs.github.io/</code>，平台 <code>/guide/</code> 仅跳转；Swagger 为平台地址下的 <code>/docs/</code>。调用平台 API 时使用当前平台地址的 <code>/api/v1</code>；独立预览文档站时，使用控制面地址，本地默认 <code>http://localhost:8080/api/v1</code>。</p></details>
     `)}
   `,
 };
@@ -252,7 +256,7 @@ pages.api = {
         ['示例前缀', '<code>http://localhost:8080/api/v1</code>'],
         ['数据格式', 'JSON。登录请求使用 <code>application/json</code>'],
       ])}
-      ${notice('文档随平台 Web 部署时，使用当前平台地址的 <code>/api/v1</code>；文档入口为 <code>/guide/</code>，Swagger 为 <code>/docs/</code>。独立预览文档时，使用控制面地址，本地默认 <code>http://localhost:8080</code>。')}
+      ${notice('文档站独立发布于 <code>https://cloudmarsh-labs.github.io/</code>，平台 <code>/guide/</code> 仅跳转；调用平台 API 时使用当前平台地址的 <code>/api/v1</code>，Swagger 为平台地址下的 <code>/docs/</code>。独立预览文档站时，使用控制面地址，本地默认 <code>http://localhost:8080</code>。')}
     `)}
     ${section('auth', '认证', `
       <p><code>GET /health</code> 可直接调用。将用户名和密码以 JSON 发送到 <code>POST /auth/login</code>，取得 token 后在需要认证的请求中携带 <code>Authorization: Bearer &lt;token&gt;</code>。</p>
@@ -304,12 +308,13 @@ navGroups.forEach((group) => group.items.forEach((item) => {
 searchIndex.push({ page: 'api', section: 'tenant-header', title: '租户选择', group: 'API参考', description: 'X-Tenant-ID 请求头', aliases: '租户 tenant' });
 searchIndex.push({ page: 'api', section: 'login-example', title: '登录 curl 示例', group: 'API参考', description: 'JSON username password Bearer token' });
 searchIndex.push({ page: 'api', section: 'jobs-example', title: '任务数组', group: 'API参考', description: 'GET /api/v1/jobs 返回任务数组' });
-searchIndex.push({ page: 'governance', section: 'faq', title: '平台 API 地址', group: '运维与治理', description: '随平台部署时可用同一域名的 /api/v1，独立预览用控制面地址', aliases: '文档站 API 404 guide docs' });
+searchIndex.push({ page: 'governance', section: 'faq', title: '平台 API 地址', group: '运维与治理', description: '文档站独立发布，平台 /guide/ 仅跳转；/api/v1 用平台地址，/docs/ 为 Swagger', aliases: '文档站 API 404 guide docs' });
 searchIndex.push({ page: 'requirements', section: 'minimum', title: '存储拓扑', group: '部署要求', description: 'MinIO 1 server × 4 drives；生产 3 servers × 2 drives', aliases: 'MinIO Tenant HA PVC' });
 searchIndex.push({ page: 'requirements', section: 'cluster', title: 'Kubernetes 1.29', group: '部署要求', description: '生产下限、运行时、CRD、网络和 Secret', aliases: 'k8s K8S Flink 1.20.3 Java17 CDC connector ingress tls' });
 
 function header(route) {
-  const docsActive = route !== 'home' && route !== 'api';
+  const guideActive = route.startsWith('guide-');
+  const docsActive = route !== 'home' && route !== 'api' && !guideActive;
   return `
     <header class="site-header">
       <div class="header-inner">
@@ -319,6 +324,7 @@ function header(route) {
         </a>
         <nav class="top-nav" aria-label="顶部导航">
           <a class="${docsActive ? 'active' : ''}" href="#/overview">文档</a>
+          <a class="${guideActive ? 'active' : ''}" href="#/guide-quickstart">手册</a>
           <a class="${route === 'api' ? 'active' : ''}" href="#/api">API参考</a>
           <a href="https://github.com/cloudmarsh-labs/cloudmarsh" target="_blank" rel="noreferrer">GitHub ${icon('external', 12)}</a>
           <a href="https://github.com/cloudmarsh-labs/cloudmarshctl/releases" target="_blank" rel="noreferrer">下载 ${icon('external', 12)}</a>
@@ -399,7 +405,7 @@ function homePage() {
         <article class="doc-body">
           <section class="doc-section" id="start" tabindex="-1">
             <h2>下载安装器</h2>
-            <p>安装器单独维护在 <a href="https://github.com/cloudmarsh-labs/cloudmarshctl" target="_blank" rel="noreferrer">cloudmarsh-labs/cloudmarshctl</a>，平台主仓库不含安装器。从 <a href="https://github.com/cloudmarsh-labs/cloudmarshctl/releases" target="_blank" rel="noreferrer">cloudmarshctl Releases</a> 下载 <code>v0.1.1</code> 包和 <code>SHA256SUMS</code>，校验后解压即可使用 <code>./bin/cloudmarshctl</code>。发布包只包含可执行文件、部署配置和清单，<strong>不包含容器镜像</strong>：安装前需先构建并推送平台后端、平台 Web 和 Flink Runtime 三类镜像，再在安装 YAML 中替换 3 个镜像地址（见<a href="https://github.com/cloudmarsh-labs/cloudmarsh/blob/main/docs/image-build.md" target="_blank" rel="noreferrer">镜像构建</a>）。</p>
+            <p>安装器单独维护在 <a href="https://github.com/cloudmarsh-labs/cloudmarshctl" target="_blank" rel="noreferrer">cloudmarsh-labs/cloudmarshctl</a>，平台主仓库不含安装器。从 <a href="https://github.com/cloudmarsh-labs/cloudmarshctl/releases" target="_blank" rel="noreferrer">cloudmarshctl Releases</a> 下载 <code>v0.1.1</code> 包和 <code>SHA256SUMS</code>，校验后解压即可使用 <code>./bin/cloudmarshctl</code>。发布包只包含可执行文件、部署配置和清单，<strong>不包含容器镜像</strong>：安装前需先构建并推送平台后端、平台 Web 和 Flink Runtime 三类镜像，再在安装 YAML 中替换 3 个镜像地址（见<a href="#/guide-image-build">镜像构建</a>）。</p>
             ${code('curl -fLO https://github.com/cloudmarsh-labs/cloudmarshctl/releases/download/v0.1.1/cloudmarshctl_0.1.1_linux_amd64.tar.gz\ncurl -fLO https://github.com/cloudmarsh-labs/cloudmarshctl/releases/download/v0.1.1/SHA256SUMS\nsha256sum -c SHA256SUMS --ignore-missing\ntar -xzf cloudmarshctl_0.1.1_linux_amd64.tar.gz\ncd cloudmarshctl_0.1.1_linux_amd64\n./bin/cloudmarshctl --help', 'Shell')}
           </section>
           <section class="doc-section" id="local" tabindex="-1">
@@ -411,12 +417,13 @@ function homePage() {
           <section class="doc-section" id="compose" tabindex="-1">
             <h2>只启动控制面</h2>
             <p>只验证页面、API、数据库连接和发布产物时，可以用 Docker Compose 启动控制面。Compose 不包含 Kubernetes、Flink Operator、湖仓组件和监控，不能运行 Flink 作业。</p>
-            ${code('cd lakehouse-platform\ncp .env.example .env\n# 设置数据库密码、管理员密码和 JWT_SECRET\ndocker compose up --build', 'Shell')}
+            ${code('cd cloudmarsh\ncp .env.example .env\n# 设置数据库密码、管理员密码和 JWT_SECRET\ndocker compose up --build', 'Shell')}
             <p>Web 默认监听 <code>http://localhost:5173</code>，API 默认 <code>http://localhost:8080</code>，PostgreSQL 默认 <code>localhost:5434</code>。Web 容器将 <code>/api/</code> 转发到 API。</p>
           </section>
           <section class="doc-section" id="paths" tabindex="-1">
             <h2>下一步</h2>
             <ul class="link-list">
+              <li><a href="#/guide-quickstart">使用手册</a></li>
               <li><a href="#/sources">数据源与目录</a></li>
               <li><a href="#/jobs">任务与发布</a></li>
               <li><a href="#/requirements">部署要求与资源</a></li>

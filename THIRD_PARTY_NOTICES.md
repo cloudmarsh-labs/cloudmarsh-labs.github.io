@@ -6,11 +6,11 @@ Copyright (c) 2026 CloudMarsh Contributors.
 
 ## 站点内容与品牌来源
 
-文档页面、导航、hash 路由和云泽大数据管理平台（CloudMarsh）品牌来自主项目 [`cloudmarsh-labs/cloudmarsh`](https://github.com/cloudmarsh-labs/cloudmarsh) 的 `lakehouse-platform/docs-site/`。`public/favicon.svg` 使用主项目 `lakehouse-platform/frontend-vben/apps/web-antd/public/brand/logo.svg` 的原版标志。主项目原创材料适用上述项目许可证；相关第三方说明与归属声明的完整背景保留在主项目仓库中。
+文档页面、导航、hash 路由和云泽大数据管理平台（CloudMarsh）品牌源自主项目 [`cloudmarsh-labs/cloudmarsh`](https://github.com/cloudmarsh-labs/cloudmarsh)；本独立文档站仓库在 `src/` 与 `docs/guide/` 中维护页面、导航与手册内容。`public/favicon.svg` 使用主项目 `frontend-vben/apps/web-antd/public/brand/logo.svg` 的原版标志。主项目原创材料适用上述项目许可证；相关第三方说明与归属声明的完整背景保留在主项目仓库中。
 
-## 构建时 npm 依赖
+## npm 依赖
 
-本仓库运行时页面不加载外部字体或 CDN。构建工具链仅使用 `package.json` / `package-lock.json` 锁定的开发依赖；以下为锁文件中列出的全部包及许可证：
+本仓库运行时页面不加载外部字体或 CDN。构建及页面脚本仅使用 `package.json` / `package-lock.json` 锁定的依赖；以下为锁文件中列出的全部包及许可证：
 
 | 包 | 版本 | 许可证 |
 | --- | --- | --- |
@@ -66,6 +66,7 @@ Copyright (c) 2026 CloudMarsh Contributors.
 | `esbuild` | 0.25.12 | MIT |
 | `fdir` | 6.5.0 | MIT |
 | `fsevents` | 2.3.3 | MIT |
+| `marked` | 18.4.4 | MIT |
 | `nanoid` | 3.3.20 | MIT |
 | `picocolors` | 1.1.1 | ISC |
 | `picomatch` | 4.0.7 | MIT |
@@ -75,7 +76,7 @@ Copyright (c) 2026 CloudMarsh Contributors.
 | `tinyglobby` | 0.2.17 | MIT |
 | `vite` | 6.4.6 | MIT |
 
-这些开发依赖使用 MIT、ISC 和 BSD-3-Clause 许可证，相应许可证全文保存在 `licenses/` 目录中。其他随原项目保留的许可证文本也一并保存在该目录，供查阅和分发时使用：
+这些依赖使用 MIT、ISC 和 BSD-3-Clause 许可证；其中 `marked`（18.4.4，MIT）会被打包进浏览器端脚本，在浏览器中渲染 `docs/guide/*.md` 对应的 Markdown 页面内容。其许可证原文保存在 [`public/licenses/marked.txt`](public/licenses/marked.txt)（构建后位于 `dist/licenses/marked.txt`）。其他许可证全文保存在 `licenses/` 目录中，一并供查阅和分发时使用：
 
 - `licenses/AGPL-3.0.txt`
 - `licenses/Apache-2.0.txt`

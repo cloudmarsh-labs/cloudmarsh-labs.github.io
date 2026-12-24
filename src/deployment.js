@@ -13,7 +13,7 @@ export function deploymentPages({ section, table, code }) {
       ${section('installer', '下载与镜像准备', `
         <p>部署工具单独维护在 <a href="https://github.com/cloudmarsh-labs/cloudmarshctl" target="_blank" rel="noreferrer">cloudmarsh-labs/cloudmarshctl</a>。从 <a href="https://github.com/cloudmarsh-labs/cloudmarshctl/releases" target="_blank" rel="noreferrer">Releases</a> 下载对应平台包和 <code>SHA256SUMS</code>，以下为 Linux/amd64 的 v0.1.1 示例：</p>
         ${code('curl -fLO https://github.com/cloudmarsh-labs/cloudmarshctl/releases/download/v0.1.1/cloudmarshctl_0.1.1_linux_amd64.tar.gz\ncurl -fLO https://github.com/cloudmarsh-labs/cloudmarshctl/releases/download/v0.1.1/SHA256SUMS\nsha256sum -c SHA256SUMS --ignore-missing\ntar -xzf cloudmarshctl_0.1.1_linux_amd64.tar.gz\ncd cloudmarshctl_0.1.1_linux_amd64\n./bin/cloudmarshctl --help', 'Shell')}
-        <p>macOS 校验使用 <code>shasum -a 256 -c SHA256SUMS --ignore-missing</code>。Release 提供 Linux 与 macOS 的 amd64/arm64 包。CLI 发布包只包含可执行文件、部署配置和清单，<strong>不包含容器镜像</strong>：安装前必须先构建并推送平台后端、平台 Web 和 Flink Runtime 三类镜像，再在安装 YAML 中替换 <code>components.platform.backendImage</code>、<code>components.platform.frontendImage</code> 和 <code>components.flink.runtimeImage</code>，使用不可变 tag 或 digest；<code>production</code> profile 中的镜像占位值也必须全部替换。构建方法见 <a href="https://github.com/cloudmarsh-labs/cloudmarsh/blob/main/docs/image-build.md" target="_blank" rel="noreferrer">镜像构建</a>。</p>
+        <p>macOS 校验使用 <code>shasum -a 256 -c SHA256SUMS --ignore-missing</code>。Release 提供 Linux 与 macOS 的 amd64/arm64 包。CLI 发布包只包含可执行文件、部署配置和清单，<strong>不包含容器镜像</strong>：安装前必须先构建并推送平台后端、平台 Web 和 Flink Runtime 三类镜像，再在安装 YAML 中替换 <code>components.platform.backendImage</code>、<code>components.platform.frontendImage</code> 和 <code>components.flink.runtimeImage</code>，使用不可变 tag 或 digest；<code>production</code> profile 中的镜像占位值也必须全部替换。构建方法见 <a href="#/guide-image-build">镜像构建</a>。</p>
         <p>从源码构建 CLI 需要 Go 1.24+，在 <code>cloudmarshctl</code> 仓库根目录执行：</p>
         ${code('git clone https://github.com/cloudmarsh-labs/cloudmarshctl\ncd cloudmarshctl\nmkdir -p bin\ncd installer\ngo build -o ../bin/cloudmarshctl ./cmd/cloudmarshctl\ncd ..\n./bin/cloudmarshctl --help', 'Shell')}
         <p>Flink Runtime 的构建脚本和 <code>artifacts.lock.json</code> 都在 <code>cloudmarshctl</code> 仓库中；按仓库 README 执行 <code>artifacts pull</code>、<code>artifacts verify</code>，再用 <code>installer/scripts/build-flink-runtime.sh</code> 构建并推送镜像。</p>
@@ -32,11 +32,11 @@ export function deploymentPages({ section, table, code }) {
         <p>渲染和校验不修改集群；<code>install</code> 才会执行安装，并在安装前创建临时检查 Pod 验证 Flink Runtime 镜像中的驱动、SQL Runner、CDC、S3 和 Prometheus 插件，检查失败会阻止安装。</p>
         ${code("export AMORO_ADMIN_PASSWORD='<amoro-admin-password>'\n./bin/cloudmarshctl render -f lakehouse-install.yaml -o lakehouse-resolved-plan.yaml\n./bin/cloudmarshctl install -f lakehouse-install.yaml\n./bin/cloudmarshctl doctor -f lakehouse-install.yaml", 'Shell')}
         <p><code>render</code> 完全离线执行，只展开打包的 chart、values 和 Kustomize 清单。安装失败时加 <code>--log-level debug</code> 查看详细日志；<code>--dry-run</code> 只打印将执行的命令。</p>
-        <p>安装器使用打包的 Helm chart 和控制面清单，这些文件位于 <code>cloudmarshctl</code> 仓库。仅将控制面接入已有集群时，可以调整平台仓库 <code>lakehouse-platform/deploy/base</code> 下的 Kustomize 清单。</p>
+        <p>安装器使用打包的 Helm chart 和控制面清单，这些文件位于 <code>cloudmarshctl</code> 仓库。仅将控制面接入已有集群时，可以调整平台仓库 <code>deploy/base</code> 下的 Kustomize 清单。</p>
       `)}
       ${section('guide-entry', '文档入口 /guide/', `
-        <p>用 <code>cloudmarshctl</code> 安装或升级平台时，部署文档随平台 Web 前端镜像发布。部署后从平台地址的 <code>/guide/</code> 打开文档，Swagger 在 <code>/docs/</code>。已有安装需要构建包含文档的新前端镜像，并在安装配置中更新前端镜像 tag。</p>
-        <p>若 Ingress 按路径转发，需要把 <code>/guide/</code> 转发给平台 Web；已经将 <code>/</code> 下全部路径转发给平台 Web 时无需额外规则。文档站独立预览时使用控制面地址调用 API，见 <a href="#/api">API参考</a>。</p>
+        <p>平台使用文档独立发布于 <code>https://cloudmarsh-labs.github.io/</code>，不再随平台 Web 前端镜像发布。部署后从平台地址的 <code>/guide/</code> 访问时仅跳转到独立文档站；<code>/docs/</code> 仍是后端 Swagger。文档内容在独立文档站维护，已有安装无需为更新文档重新构建前端镜像。</p>
+        <p>若 Ingress 按路径转发，需要把 <code>/guide/</code> 转发给平台 Web；已经将 <code>/</code> 下全部路径转发给平台 Web 时无需额外规则。调用平台 API 时使用平台地址下的 <code>/api/v1</code>；独立预览文档站时使用控制面地址，见 <a href="#/api">API参考</a>。</p>
       `)}
       ${section('verify', '验收', `
         <ol class="numbered-list">
@@ -49,7 +49,7 @@ export function deploymentPages({ section, table, code }) {
       `)}
       ${section('source', 'Docker Compose（开发用）', `
         <p>在 <code>.env</code> 中设置数据库密码、管理员密码和 <code>JWT_SECRET</code>，然后构建并启动服务。</p>
-        ${code('cd lakehouse-platform\ncp .env.example .env\n# 编辑 .env\ndocker compose up --build', 'Shell')}
+        ${code('cd cloudmarsh\ncp .env.example .env\n# 编辑 .env\ndocker compose up --build', 'Shell')}
         <p>默认入口：Web <code>localhost:5173</code>、API <code>localhost:8080</code>、PostgreSQL <code>localhost:5434</code>。Web 容器将 <code>/api/</code> 转发到 API。Compose 不包含 Kubernetes、Flink Operator、湖仓组件和监控。</p>
       `)}
     `,
@@ -113,7 +113,7 @@ export function deploymentPages({ section, table, code }) {
       `)}
       ${section('verification', '上线检查', `
         <p>上线前逐项检查节点的可分配资源、Pod 分布、PVC 容量、镜像、CRD 和网络。用实际发布产物运行一条最小作业，再按峰值流量进行容量测试和故障恢复测试。</p>
-        <p>默认值来自 <code>cloudmarshctl</code> 仓库的 <code>installer/profiles/{local,production,production-reference}.yaml</code>、<code>installer/charts/releases.yaml</code>、<code>installer/charts/values/</code>，以及平台仓库的 <code>lakehouse-platform/deploy/base/</code>。镜像构建见 <a href="https://github.com/cloudmarsh-labs/cloudmarsh/blob/main/docs/image-build.md" target="_blank" rel="noreferrer">镜像构建</a>。</p>
+        <p>默认值来自 <code>cloudmarshctl</code> 仓库的 <code>installer/profiles/{local,production,production-reference}.yaml</code>、<code>installer/charts/releases.yaml</code>、<code>installer/charts/values/</code>，以及平台仓库的 <code>deploy/base/</code>。镜像构建见 <a href="#/guide-image-build">镜像构建</a>。</p>
       `)}
     `,
   };
